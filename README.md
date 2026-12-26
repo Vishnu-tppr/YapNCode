@@ -113,6 +113,6 @@ npm run build
 - Full bug/quirk list is in [KNOWN_ISSUES.md](KNOWN_ISSUES.md).
 
 <p align="center">
-  <img src="./assets/yapncode-logo-animated.svg" alt="YapNCode animated logo" width="56" height="56" /><br />
+  <img src="./assets/yapncode-logo-animated.svg" alt="YapNCode animated logo" width="56" height="58" /><br />
   <sub><strong>they yap. you code.</strong> · GPL-3.0 (<a href="LICENSE">LICENSE</a>) · third-party notices in <a href="THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></sub>
 </p>
