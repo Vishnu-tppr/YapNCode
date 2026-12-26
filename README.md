@@ -51,7 +51,7 @@ https://github.com/user-attachments/assets/f4b31313-bfa6-4dfc-93d4-e2fd96196f0f
 
 ```powershell
 git clone https://github.com/Vishnu-tppr/YapNCode
-cd yapncode
+cd YapNCode
 npm ci
 npm run build
 ```
