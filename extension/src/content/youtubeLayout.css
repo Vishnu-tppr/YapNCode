@@ -1,0 +1,314 @@
+/* YapNCode Injected 55/45 Responsive Split Layout for YouTube Watch Pages
+ * All overrides are strictly scoped under html.yapncode-active:not(.yapncode-fullscreen)
+ * so hiding YapNCode restores normal YouTube cleanly without residual inline styles.
+ */
+
+:root {
+  --ca-yt-width: 55%;
+  --ca-panel-width: 45%;
+  --ca-stack-yt-height: 52vh;
+  --ca-stack-panel-height: 48vh;
+}
+
+/* Desktop Side-by-Side Split (>= 900px) */
+html.yapncode-active:not(.yapncode-fullscreen):not(.yapncode-stacked) {
+  overflow-x: hidden !important;
+}
+
+html.yapncode-active:not(.yapncode-fullscreen):not(.yapncode-stacked) body {
+  overflow-x: hidden !important;
+}
+
+html.yapncode-active:not(.yapncode-fullscreen):not(.yapncode-stacked) ytd-app,
+html.yapncode-active:not(.yapncode-fullscreen):not(.yapncode-stacked) ytd-masthead {
+  display: block !important;
+  width: var(--ca-yt-width) !important;
+  max-width: var(--ca-yt-width) !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+}
+
+html.yapncode-active:not(.yapncode-fullscreen):not(.yapncode-stacked) ytd-watch-flexy,
+html.yapncode-active:not(.yapncode-fullscreen):not(.yapncode-stacked) ytd-watch-grid {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  box-sizing: border-box !important;
+  --ytd-watch-flexy-max-player-width: 100% !important;
+  --ytd-watch-flexy-min-player-width: 0px !important;
+  --ytd-watch-flexy-max-player-height: 75vh !important;
+  --ytd-watch-flexy-panel-max-height: 100% !important;
+}
+
+/* Hide recommendations, right sidebar, and right-hand icon rail while open */
+html.yapncode-active:not(.yapncode-fullscreen) #secondary,
+html.yapncode-active:not(.yapncode-fullscreen) #secondary-inner,
+html.yapncode-active:not(.yapncode-fullscreen) #related,
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-next-secondary-results-renderer,
+html.yapncode-active:not(.yapncode-fullscreen) ytd-engagement-panel-section-list-renderer,
+html.yapncode-active:not(.yapncode-fullscreen) #panels,
+html.yapncode-active:not(.yapncode-fullscreen) ytd-comments-entry-point-header-renderer {
+  display: none !important;
+}
+
+/* Prevent YouTube ambient cinematics glow layer from intercepting video clicks */
+html.yapncode-active:not(.yapncode-fullscreen) #cinematics,
+html.yapncode-active:not(.yapncode-fullscreen) #cinematics-container {
+  pointer-events: none !important;
+}
+
+/* Force YouTube watch column to span 100% of the left pane without empty side gaps */
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-flexy #columns,
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-grid #columns {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  padding: 0 12px !important;
+  box-sizing: border-box !important;
+}
+
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-flexy #primary,
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-flexy #primary-inner,
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-flexy #player {
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Explicit 16:9 player box so .html5-video-container & <video> NEVER collapse to 0px height */
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-flexy #player-container-outer,
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-flexy #player-container-inner,
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-flexy #player-container,
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-flexy #ytd-player,
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-flexy #movie_player,
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-flexy[theater] #full-bleed-container,
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-flexy[theater] #player-full-bleed-container {
+  position: relative !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9 !important;
+  padding-top: 0 !important;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  box-sizing: border-box !important;
+}
+
+/* Keep .html5-video-container & <video> sized to the 16:9 box without overriding YouTube's
+ * native z-index, pointer-events, ytp-autohide, or settings-menu stacking order. */
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-flexy .html5-video-container,
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-grid .html5-video-container {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-flexy video.html5-main-video,
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-grid video.html5-main-video {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  left: 0 !important;
+  top: 0 !important;
+  object-fit: contain !important;
+}
+
+html.yapncode-active:not(.yapncode-fullscreen) ytd-watch-flexy .ytp-chrome-bottom {
+  width: calc(100% - 24px) !important;
+  left: 12px !important;
+}
+
+/* Narrow / Stacked Vertical Layout (< 900px) */
+html.yapncode-active.yapncode-stacked:not(.yapncode-fullscreen) {
+  overflow-x: hidden !important;
+}
+
+html.yapncode-active.yapncode-stacked:not(.yapncode-fullscreen) ytd-app {
+  width: 100% !important;
+  max-width: 100% !important;
+  height: var(--ca-stack-yt-height) !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+html.yapncode-active.yapncode-stacked:not(.yapncode-fullscreen) ytd-masthead {
+  width: 100% !important;
+  max-width: 100% !important;
+}
+
+/* YapNCode Host Container (Fixed Right Pane on Desktop, Bottom Pane on <900px) */
+#yapncode-host {
+  position: fixed;
+  top: 0;
+  right: 0;
+  width: var(--ca-panel-width);
+  height: 100vh;
+  z-index: 2147483000;
+  display: none;
+  flex-direction: row;
+  background: #1f1f1f;
+  box-sizing: border-box;
+}
+
+html.yapncode-active:not(.yapncode-fullscreen) #yapncode-host {
+  display: flex;
+}
+
+html.yapncode-active.yapncode-stacked:not(.yapncode-fullscreen) #yapncode-host {
+  top: auto;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  width: 100vw;
+  height: var(--ca-stack-panel-height);
+  flex-direction: column;
+}
+
+/* Draggable Divider */
+#yapncode-resizer {
+  width: 6px;
+  height: 100%;
+  cursor: col-resize;
+  background: transparent;
+  position: relative;
+  flex-shrink: 0;
+  touch-action: none;
+  user-select: none;
+}
+
+#yapncode-resizer::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 2px;
+  width: 1px;
+  background: rgba(255, 255, 255, 0.12);
+  transition: background 150ms ease, width 150ms ease;
+}
+
+#yapncode-resizer:hover::after,
+#yapncode-resizer.dragging::after {
+  width: 2px;
+  background: #22c55e;
+}
+
+html.yapncode-stacked #yapncode-resizer {
+  width: 100%;
+  height: 6px;
+  cursor: row-resize;
+}
+
+html.yapncode-stacked #yapncode-resizer::after {
+  top: 2px;
+  bottom: auto;
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 1px;
+}
+
+html.yapncode-stacked #yapncode-resizer:hover::after,
+html.yapncode-stacked #yapncode-resizer.dragging::after {
+  height: 2px;
+  width: 100%;
+}
+
+/* Extension Iframe */
+#yapncode-iframe {
+  flex: 1 1 auto;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #1f1f1f;
+  display: block;
+}
+
+/* Transparent shield during divider drag so cross-origin iframe doesn't swallow pointer events */
+#yapncode-drag-shield {
+  position: fixed;
+  inset: 0;
+  z-index: 2147483005;
+  display: none;
+  cursor: col-resize;
+}
+
+#yapncode-drag-shield.active {
+  display: block;
+}
+
+html.yapncode-stacked #yapncode-drag-shield.active {
+  cursor: row-resize;
+}
+
+/* Floating Re-open Pill when YapNCode is hidden on a YouTube watch page */
+#yapncode-reopen-pill {
+  position: fixed;
+  right: 18px;
+  bottom: 18px;
+  z-index: 2147482999;
+  display: none;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(31, 31, 31, 0.82);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  color: #f5f5f7;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 140ms ease, background 140ms ease;
+}
+
+#yapncode-reopen-pill:hover {
+  background: rgba(44, 44, 46, 0.92);
+}
+
+#yapncode-reopen-pill:active {
+  transform: scale(0.96);
+}
+
+#yapncode-reopen-pill.visible {
+  display: inline-flex;
+}
+
+#yapncode-reopen-pill .ca-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 9999px;
+  background: #22c55e;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  #yapncode-reopen-pill {
+    background: #1f1f1f;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #yapncode-reopen-pill,
+  #yapncode-resizer::after {
+    transition: none !important;
+  }
+}

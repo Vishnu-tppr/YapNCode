@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+
+# Build output
+dist/
+extension/dist/
+companion/dist/
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# Environment & local secrets / pairing
+.env
+.env.*
+pairing.json
+.yapncode/
+workspaces/
+
+# Archives, patches, recordings, and screenshots
+*.zip
+*.tar.gz
+*.patch
+*.diff
+*.mp4
+*.webm
+*.mov
+*.gif
+!assets/*.gif
+screenshots/
+recordings/
+tmp/
+.tmp/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

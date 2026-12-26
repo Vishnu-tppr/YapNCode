@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" role="img" aria-label="YapNCode Animated Logo">
+  <style>
+    /* Apple HIG Motion: spring-damped cubic-bezier(0.32, 0.72, 0, 1), CSS-only for GitHub README */
+    @keyframes appleEnter {
+      0% { opacity: 0; transform: translateY(6px); }
+      100% { opacity: 1; transform: translateY(0px); }
+    }
+    @keyframes glassSheen {
+      0%, 72% { transform: translateX(-220px); opacity: 0; }
+      80% { opacity: 0.42; }
+      95% { transform: translateX(300px); opacity: 0; }
+      100% { transform: translateX(300px); opacity: 0; }
+    }
+    @keyframes yapBar1 {
+      0%, 100% { transform: scaleY(0.68); }
+      45% { transform: scaleY(1.12); }
+    }
+    @keyframes yapBar2 {
+      0%, 100% { transform: scaleY(1.06); }
+      50% { transform: scaleY(0.58); }
+    }
+    @keyframes yapBar3 {
+      0%, 100% { transform: scaleY(0.76); }
+      42% { transform: scaleY(1.18); }
+    }
+    @keyframes yapBar4 {
+      0%, 100% { transform: scaleY(0.64); }
+      54% { transform: scaleY(1.16); }
+    }
+    @keyframes caretExpand {
+      0%, 44%, 100% { transform: scaleY(1); opacity: 1; }
+      66%, 78% { transform: scaleY(0.14); opacity: 0.22; }
+    }
+    @keyframes statusBreath {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.48; }
+    }
+
+    .enter-1 { animation: appleEnter 0.45s cubic-bezier(0.32, 0.72, 0, 1) both; }
+    .enter-2 { animation: appleEnter 0.50s cubic-bezier(0.32, 0.72, 0, 1) 0.08s both; }
+    .sheen { animation: glassSheen 5.6s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
+
+    .b1 { transform-box: fill-box; transform-origin: center; animation: yapBar1 1.6s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
+    .b2 { transform-box: fill-box; transform-origin: center; animation: yapBar2 1.35s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
+    .b3 { transform-box: fill-box; transform-origin: center; animation: yapBar3 1.75s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
+    .b4 { transform-box: fill-box; transform-origin: center; animation: yapBar4 1.5s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
+    .caret { transform-box: fill-box; transform-origin: center; animation: caretExpand 1.15s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
+    .live-dot { animation: statusBreath 2.8s cubic-bezier(0.32, 0.72, 0, 1) infinite; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .enter-1, .enter-2, .sheen, .b1, .b2, .b3, .b4, .caret, .live-dot {
+        animation: none !important;
+        opacity: 1 !important;
+        transform: none !important;
+      }
+      .sheen { opacity: 0 !important; }
+    }
+  </style>
+
+  <defs>
+    <!-- Apple Dark Mode Elevated Squircle Surface (#2C2C2E -> #161618) -->
+    <linearGradient id="iconSurfaceA" x1="0" y1="8" x2="0" y2="248" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#2C2C2E"/>
+      <stop offset="100%" stop-color="#161618"/>
+    </linearGradient>
+
+    <!-- Subtle Top-Edge Specular Rim -->
+    <linearGradient id="iconRimA" x1="128" y1="8" x2="128" y2="248" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0.26"/>
+      <stop offset="35%" stop-color="#FFFFFF" stop-opacity="0.12"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0.08"/>
+    </linearGradient>
+
+    <!-- Liquid Glass Sheen Sweep -->
+    <linearGradient id="logoSheenGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FFFFFF" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+
+    <clipPath id="squircleClip">
+      <rect x="8" y="8" width="240" height="240" rx="56"/>
+    </clipPath>
+  </defs>
+
+  <g class="enter-1">
+    <!-- Squircle Base -->
+    <rect x="8" y="8" width="240" height="240" rx="56" fill="url(#iconSurfaceA)" stroke="url(#iconRimA)" stroke-width="2.5"/>
+    <!-- Top Specular Glass Bevel -->
+    <path d="M64 11H192C216 11 232 23 240 40C226 27 207 20 184 20H72C49 20 30 27 16 40C24 23 40 11 64 11Z" fill="#FFFFFF" fill-opacity="0.08"/>
+
+    <!-- Subtle Liquid Glass Sheen Sweep -->
+    <g clip-path="url(#squircleClip)">
+      <rect class="sheen" x="0" y="8" width="96" height="240" fill="url(#logoSheenGrad)"/>
+    </g>
+  </g>
+
+  <g class="enter-2">
+    <!-- Left Pane: Yap (Apple System Red #FF4245 play tile + animated audio bars) -->
+    <rect x="34" y="76" width="76" height="62" rx="18" fill="#FF4245"/>
+    <path d="M63 93.5L86 107L63 120.5V93.5Z" fill="#FFFFFF"/>
+    <rect class="b1" x="42" y="152" width="12" height="24" rx="6" fill="#FF4245" fill-opacity="0.82"/>
+    <rect class="b2" x="60" y="146" width="12" height="34" rx="6" fill="#FF4245"/>
+    <rect class="b3" x="78" y="154" width="12" height="20" rx="6" fill="#FF4245" fill-opacity="0.86"/>
+    <rect class="b4" x="96" y="158" width="10" height="14" rx="5" fill="#FF4245" fill-opacity="0.56"/>
+
+    <!-- Center Split-Pane Resizer Handle -->
+    <rect x="126.5" y="46" width="3" height="164" rx="1.5" fill="#545458" fill-opacity="0.85"/>
+    <rect x="123" y="114" width="10" height="28" rx="5" fill="#3A3A3C" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="1.5"/>
+    <circle class="live-dot" cx="128" cy="128" r="2.6" fill="#30D158"/>
+
+    <!-- Right Pane: Code (Apple System Green #30D158 brackets + crisp #F5F5F7 slash + blinking caret) -->
+    <path d="M168 80L148 104L168 128" stroke="#30D158" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M196 80L216 104L196 128" stroke="#30D158" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M186 76L178 132" stroke="#F5F5F7" stroke-width="7.5" stroke-linecap="round"/>
+    <rect x="148" y="149" width="44" height="9" rx="4.5" fill="#30D158"/>
+    <rect x="198" y="149" width="22" height="9" rx="4.5" fill="#0A84FF"/>
+    <rect x="148" y="166" width="54" height="9" rx="4.5" fill="#8E8E93" fill-opacity="0.78"/>
+    <rect class="caret" x="208" y="163" width="6" height="15" rx="3" fill="#30D158"/>
+  </g>
+</svg>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>YapNCode Sandboxed Preview</title>
+    <style>
+      html, body {
+        margin: 0;
+        padding: 0;
+        width: 100%;
+        height: 100%;
+        background: #181818;
+        color: #e5e5e7;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      }
+      #frame {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <iframe id="frame" sandbox="allow-scripts" title="Live HTML/CSS/JS Preview"></iframe>
+    <script>
+      window.addEventListener('message', (event) => {
+        const data = event.data;
+        if (!data || data.type !== 'RENDER_PREVIEW') return;
+        const html = typeof data.html === 'string' ? data.html : '';
+        const css = typeof data.css === 'string' ? data.css : '';
+        const js = typeof data.js === 'string' ? data.js : '';
+        const doc = `<!DOCTYPE html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${html}<script>try{${js}}catch(e){document.body.insertAdjacentHTML('beforeend','<pre style="color:#ff453a;padding:12px;">'+String(e)+'</pre>');}<\/script></body></html>`;
+        const frame = document.getElementById('frame');
+        if (frame) {
+          frame.setAttribute('srcdoc', doc);
+        }
+      });
+    </script>
+  </body>
+</html>

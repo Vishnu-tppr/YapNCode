@@ -1,0 +1,80 @@
+{
+  "manifest_version": 3,
+  "name": "YapNCode",
+  "version": "3.7.0",
+  "description": "Code beside YouTube tutorials with multi-language tabs, local folder sync, step-by-step Dry Run, Java class-to-filename sync, live complexity, and Study Desk.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "http://127.0.0.1/*",
+    "https://godbolt.org/*",
+    "https://wandbox.org/*"
+  ],
+  "action": {
+    "default_title": "Toggle YapNCode (Alt+Shift+C)",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "commands": {
+    "toggle-yapncode": {
+      "suggested_key": {
+        "default": "Alt+Shift+C"
+      },
+      "description": "Show or hide the YapNCode editor beside YouTube"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "css": [
+        "youtubeLayout.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "panel.html",
+        "preview.html",
+        "sync.html",
+        "assets/*",
+        "workers/*",
+        "icons/*"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ],
+  "sandbox": {
+    "pages": [
+      "preview.html"
+    ]
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; base-uri 'none';",
+    "sandbox": "sandbox allow-scripts; default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:;"
+  }
+}

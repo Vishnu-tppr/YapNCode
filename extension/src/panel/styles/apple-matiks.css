@@ -1,0 +1,2777 @@
+/* Bundled Apple-Crafted Geometric Neo-Grotesque UI Fonts (Non-Editor Only) */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/PlusJakartaSans-Regular.ttf") format("truetype");
+  font-weight: 400 599;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url("../fonts/PlusJakartaSans-Bold.ttf") format("truetype");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/DMSans-Regular.ttf") format("truetype");
+  font-weight: 400 599;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/DMSans-Bold.ttf") format("truetype");
+  font-weight: 600 800;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --ca-panel: #1f1f1f;
+  --ca-editor: #181818;
+  --ca-glass: rgba(31, 31, 31, 0.72);
+  --ca-glass-popover: rgba(34, 34, 38, 0.9);
+  --ca-glass-border: rgba(255, 255, 255, 0.1);
+  --ca-glass-highlight: rgba(255, 255, 255, 0.16);
+  --ca-pill-bg: rgba(255, 255, 255, 0.08);
+  --ca-pill-hover: rgba(255, 255, 255, 0.14);
+  --ca-accent: #22c55e;
+  --ca-accent-hover: #28d166;
+  --ca-accent-ink: #0a0a0a;
+  --ca-red: #ff453a;
+  --ca-amber: #ff9f0a;
+  --ca-blue: #38bdf8;
+  --ca-text: #f5f5f7;
+  --ca-text-2: rgba(235, 235, 245, 0.65);
+  --ca-text-3: rgba(235, 235, 245, 0.4);
+  --ca-radius-pill: 9999px;
+  --ca-radius-card: 16px;
+  /* Matiks-style spring physics (stiffness: 500, damping: 30) */
+  --ca-spring: linear(
+    0.0, 0.2391, 0.6222, 0.8976, 1.0275, 1.0583,
+    1.0448, 1.0224, 1.0062, 0.9985, 0.9966, 0.9974, 0.9987
+  );
+  --ca-dur-press: 120ms;
+  --ca-dur-ui: 220ms;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--ca-panel);
+  color: var(--ca-text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+.ca-shell {
+  container-type: inline-size;
+  container-name: panel;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  background: var(--ca-panel);
+  overflow: hidden;
+}
+
+/* Liquid Glass Floating Chrome Bars */
+.ca-glass-bar {
+  background: var(--ca-glass);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border-color: var(--ca-glass-border);
+}
+
+.ca-header {
+  position: relative;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-bottom: 1px solid var(--ca-glass-border);
+  flex-shrink: 0;
+  min-width: 0;
+}
+
+.ca-header-left,
+.ca-header-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ca-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: -0.015em;
+  color: var(--ca-text);
+  white-space: nowrap;
+}
+
+.ca-brand-logo {
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+  flex-shrink: 0;
+  display: block;
+}
+
+.ca-btn-logo {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: block;
+}
+
+/* Oval Capsule Pills (Apple HIG + Matiks snappy press) */
+.ca-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  padding: 0 12px;
+  border-radius: var(--ca-radius-pill);
+  border: 1px solid var(--ca-glass-border);
+  background: var(--ca-pill-bg);
+  color: var(--ca-text);
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  user-select: none;
+  transition: transform var(--ca-dur-press) ease-out, background 160ms ease, border-color 160ms ease;
+}
+
+.ca-pill:hover {
+  background: var(--ca-pill-hover);
+  border-color: var(--ca-glass-highlight);
+}
+
+.ca-pill:active {
+  transform: scale(0.96);
+}
+
+.ca-pill:focus-visible {
+  outline: 2px solid var(--ca-accent);
+  outline-offset: 2px;
+}
+
+.ca-pill-icon {
+  width: 30px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+/* Primary Green Run Capsule Pill — #0A0A0A ink on #22c55e (8.69:1 AAA) */
+.ca-pill-run {
+  background: var(--ca-accent);
+  color: var(--ca-accent-ink);
+  border-color: transparent;
+  padding: 0 14px;
+  font-weight: 700;
+}
+
+.ca-pill-run:hover {
+  background: var(--ca-accent-hover);
+  border-color: transparent;
+}
+
+.ca-pill-run:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.ca-kbd {
+  font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 600;
+  opacity: 0.78;
+}
+
+/* Apple HIG Curved Liquid Glass Dropdowns (Header + Settings) */
+.ca-lang-dropdown,
+.ca-settings-dropdown {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+
+.ca-settings-dropdown {
+  width: 100%;
+}
+
+.ca-lang-trigger {
+  padding: 0 10px 0 9px;
+  gap: 6px;
+}
+
+.ca-settings-trigger {
+  width: 100%;
+  height: 36px;
+  justify-content: space-between;
+  padding: 0 13px;
+  border-radius: 12px;
+  background: #181818;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.ca-lang-trigger[aria-expanded="true"],
+.ca-settings-trigger[aria-expanded="true"] {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: var(--ca-accent);
+}
+
+.ca-chevron {
+  width: 12px;
+  height: 12px;
+  color: var(--ca-text-2);
+  transition: transform 220ms var(--ca-spring);
+  flex-shrink: 0;
+}
+
+.ca-lang-trigger[aria-expanded="true"] .ca-chevron,
+.ca-settings-trigger[aria-expanded="true"] .ca-chevron {
+  transform: rotate(180deg);
+}
+
+.ca-lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 0;
+  min-width: 176px;
+  padding: 6px;
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  background: var(--ca-glass-popover);
+  backdrop-filter: blur(28px) saturate(180%);
+  -webkit-backdrop-filter: blur(28px) saturate(180%);
+  box-shadow:
+    0 18px 40px rgba(0, 0, 0, 0.52),
+    0 0 0 0.5px rgba(255, 255, 255, 0.08) inset;
+  z-index: 60;
+  transform-origin: top left;
+  animation: caMenuPop 220ms var(--ca-spring) both;
+}
+
+.ca-settings-menu {
+  width: 100%;
+  z-index: 95;
+}
+
+@keyframes caMenuPop {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ca-lang-option {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  height: 32px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ca-text);
+  font-size: 12.5px;
+  font-weight: 500;
+  cursor: pointer;
+  text-align: left;
+  transition: background 120ms ease, transform var(--ca-dur-press) ease-out;
+}
+
+.ca-settings-option {
+  height: auto;
+  padding: 8px 10px;
+  align-items: flex-start;
+}
+
+.ca-settings-opt-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ca-settings-opt-desc {
+  font-size: 11px;
+  font-weight: 400;
+  color: var(--ca-text-2);
+  line-height: 1.35;
+}
+
+.ca-lang-option-left {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ca-lang-option:hover {
+  background: rgba(255, 255, 255, 0.11);
+}
+
+.ca-lang-option:active {
+  transform: scale(0.97);
+}
+
+.ca-lang-option.active {
+  background: rgba(34, 197, 94, 0.14);
+  font-weight: 600;
+}
+
+.ca-lang-check {
+  color: var(--ca-accent);
+  font-size: 13px;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ca-file-icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+/* File Tabs Bar */
+.ca-tabs-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 12px;
+  background: var(--ca-panel);
+  border-bottom: 1px solid var(--ca-glass-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+  flex-shrink: 0;
+}
+
+.ca-tabs-bar::-webkit-scrollbar {
+  display: none;
+}
+
+.ca-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 27px;
+  padding: 0 11px;
+  border-radius: var(--ca-radius-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--ca-text-2);
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: transform var(--ca-dur-press) ease-out, background 150ms ease, color 150ms ease;
+}
+
+.ca-tab:active {
+  transform: scale(0.96);
+}
+
+.ca-tab.active {
+  background: rgba(255, 255, 255, 0.11);
+  border-color: var(--ca-glass-border);
+  color: var(--ca-text);
+  font-weight: 600;
+}
+
+.ca-tab-close {
+  border: 0;
+  background: transparent;
+  color: var(--ca-text-3);
+  cursor: pointer;
+  font-size: 13px;
+  line-height: 1;
+  padding: 0 2px;
+  border-radius: 9999px;
+}
+
+.ca-tab-close:hover {
+  color: var(--ca-text);
+}
+
+/* Editor Surface (#181818) */
+.ca-editor-wrap {
+  flex: 1 1 58%;
+  min-height: 160px;
+  position: relative;
+  background: var(--ca-editor);
+  overflow: hidden;
+}
+
+/* Console / Preview Section */
+.ca-console-wrap {
+  flex: 0 0 32%;
+  min-height: 135px;
+  display: flex;
+  flex-direction: column;
+  background: var(--ca-editor);
+  border-top: 1px solid var(--ca-glass-border);
+  overflow: hidden;
+}
+
+.ca-console-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 12px;
+  background: var(--ca-panel);
+  border-bottom: 1px solid var(--ca-glass-border);
+  flex-shrink: 0;
+}
+
+/* Real-Time Complexity Badge & Detail Bar */
+.ca-complexity-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 9px;
+  border-radius: var(--ca-radius-pill);
+  border: 1px solid rgba(56, 189, 248, 0.34);
+  background: rgba(56, 189, 248, 0.12);
+  color: #7dd3fc;
+  font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 140ms ease, transform var(--ca-dur-press) ease-out;
+}
+
+.ca-complexity-pill:hover {
+  background: rgba(56, 189, 248, 0.2);
+}
+
+.ca-complexity-pill:active {
+  transform: scale(0.96);
+}
+
+.ca-complexity-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 12px;
+  background: rgba(56, 189, 248, 0.08);
+  border-bottom: 1px solid rgba(56, 189, 248, 0.2);
+  font-size: 11.5px;
+  color: #bae6fd;
+  flex-shrink: 0;
+}
+
+/* Segmented Control with Gliding Spring Thumb */
+.ca-segmented {
+  position: relative;
+  display: inline-grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  padding: 2px;
+  border-radius: var(--ca-radius-pill);
+  background: rgba(118, 118, 128, 0.24);
+  border: 1px solid var(--ca-glass-border);
+}
+
+.ca-seg-thumb {
+  position: absolute;
+  top: 2px;
+  bottom: 2px;
+  left: 2px;
+  width: calc(50% - 2px);
+  border-radius: var(--ca-radius-pill);
+  background: rgba(255, 255, 255, 0.18);
+  transition: transform var(--ca-dur-ui) var(--ca-spring);
+  pointer-events: none;
+}
+
+.ca-seg-thumb.right {
+  transform: translateX(100%);
+}
+
+.ca-seg-btn {
+  position: relative;
+  z-index: 1;
+  border: 0;
+  background: transparent;
+  color: var(--ca-text-2);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: var(--ca-radius-pill);
+  cursor: pointer;
+  transition: color 140ms ease;
+}
+
+.ca-seg-btn.active {
+  color: var(--ca-text);
+}
+
+/* Exit Code Badge Pop */
+.ca-exit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: var(--ca-radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  animation: caPop 240ms var(--ca-spring) both;
+}
+
+.ca-exit-badge.ok {
+  background: rgba(34, 197, 94, 0.16);
+  border: 1px solid rgba(34, 197, 94, 0.45);
+  color: #4ade80;
+}
+
+.ca-exit-badge.err {
+  background: rgba(255, 69, 58, 0.16);
+  border: 1px solid rgba(255, 69, 58, 0.45);
+  color: #ff6961;
+}
+
+.ca-exit-badge.timeout {
+  background: rgba(255, 159, 10, 0.16);
+  border: 1px solid rgba(255, 159, 10, 0.45);
+  color: #ffb340;
+}
+
+@keyframes caPop {
+  from {
+    transform: scale(0.86);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+.ca-console-body {
+  flex: 1 1 auto;
+  overflow: auto;
+  padding: 10px 14px;
+  font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: #e5e5e7;
+}
+
+.ca-output-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ca-stderr-pre {
+  margin: 8px 0 0;
+  white-space: pre-wrap;
+  word-break: break-word;
+  color: #ff6961;
+}
+
+.ca-stdin-area {
+  width: 100%;
+  height: 100%;
+  min-height: 80px;
+  resize: none;
+  border: 0;
+  outline: none;
+  background: transparent;
+  color: var(--ca-text);
+  font-family: inherit;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.ca-preview-iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  background: #181818;
+}
+
+/* Footer Bar */
+.ca-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--ca-glass-border);
+  flex-shrink: 0;
+}
+
+.ca-footer-left,
+.ca-footer-right {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+}
+
+.ca-saved-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ca-text-2);
+  white-space: nowrap;
+}
+
+.ca-saved-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--ca-accent);
+}
+
+/* Modal Overlay */
+.ca-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.62);
+  backdrop-filter: blur(8px);
+  display: grid;
+  place-items: center;
+  z-index: 80;
+  padding: 16px;
+}
+
+.ca-modal {
+  width: 100%;
+  max-width: 420px;
+  max-height: 88vh;
+  overflow-y: auto;
+  background: #242426;
+  border: 1px solid var(--ca-glass-highlight);
+  border-radius: 18px;
+  padding: 18px;
+  box-shadow: 0 20px 48px rgba(0, 0, 0, 0.55);
+  animation: caPop 220ms var(--ca-spring) both;
+}
+
+.ca-modal h2 {
+  margin: 0 0 12px;
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.ca-field {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  margin-bottom: 12px;
+}
+
+.ca-field label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--ca-text-2);
+}
+
+.ca-input {
+  height: 32px;
+  padding: 0 12px;
+  border-radius: 10px;
+  border: 1px solid var(--ca-glass-border);
+  background: #181818;
+  color: var(--ca-text);
+  font-size: 12.5px;
+  outline: none;
+}
+
+.ca-input:focus {
+  border-color: var(--ca-accent);
+}
+
+.ca-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ca-pair-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  margin-bottom: 12px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--ca-glass-border);
+  font-size: 12px;
+}
+
+/* =========================================================================
+   Zero-AI Study Desk Drawer (Mochi + 68 DSA + NeetCode 150 + Placement Java)
+   ========================================================================= */
+.ca-drawer-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.58);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: flex-end;
+  z-index: 85;
+}
+
+.ca-drawer {
+  width: min(500px, 100%);
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: #1c1c1e;
+  border-left: 1px solid var(--ca-glass-highlight);
+  box-shadow: -18px 0 42px rgba(0, 0, 0, 0.6);
+  animation: caDrawerSlide 240ms var(--ca-spring) both;
+}
+
+@keyframes caDrawerSlide {
+  from {
+    opacity: 0;
+    transform: translateX(28px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ca-drawer-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  border-bottom: 1px solid var(--ca-glass-border);
+  flex-shrink: 0;
+}
+
+.ca-mini-badge {
+  display: inline-flex;
+  align-items: center;
+  height: 20px;
+  padding: 0 7px;
+  border-radius: 9999px;
+  background: rgba(34, 197, 94, 0.15);
+  border: 1px solid rgba(34, 197, 94, 0.35);
+  color: #4ade80;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ca-desk-tabs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 14px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--ca-glass-border);
+  flex-shrink: 0;
+}
+
+.ca-desk-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.ca-desk-tab {
+  height: 27px;
+  padding: 0 11px;
+  font-size: 11.5px;
+}
+
+.ca-desk-tab.active {
+  background: var(--ca-accent);
+  color: var(--ca-accent-ink);
+  border-color: transparent;
+}
+
+.ca-desk-search {
+  padding: 8px 14px 4px;
+  flex-shrink: 0;
+}
+
+.ca-desk-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  padding: 10px 14px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ca-desk-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ca-desk-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--ca-glass-border);
+  border-radius: 14px;
+  padding: 10px 12px;
+  transition: border-color 140ms ease, background 140ms ease;
+}
+
+.ca-desk-card.compact {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 11px;
+}
+
+.ca-desk-card.done {
+  border-color: rgba(34, 197, 94, 0.32);
+  background: rgba(34, 197, 94, 0.06);
+}
+
+.ca-desk-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ca-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+
+.ca-check-label input[type="checkbox"] {
+  accent-color: var(--ca-accent);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+
+.ca-cat-chip {
+  font-size: 10.5px;
+  font-weight: 600;
+  color: var(--ca-text-2);
+  background: rgba(255, 255, 255, 0.07);
+  padding: 2px 7px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.ca-focus-chip {
+  font-size: 10.5px;
+  font-weight: 700;
+  color: #ffb340;
+  background: rgba(255, 159, 10, 0.16);
+  border: 1px solid rgba(255, 159, 10, 0.4);
+  padding: 2px 7px;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+.ca-cue-text {
+  margin: 6px 0 8px;
+  font-size: 11.5px;
+  color: var(--ca-text-2);
+  line-height: 1.4;
+}
+
+.ca-desk-card-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ca-rating-group {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.ca-rate-btn {
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 9999px;
+  border: 1px solid var(--ca-glass-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ca-text-2);
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ca-rate-btn.active.again {
+  background: rgba(255, 69, 58, 0.22);
+  border-color: rgba(255, 69, 58, 0.5);
+  color: #ff6961;
+}
+
+.ca-rate-btn.active.hard {
+  background: rgba(255, 159, 10, 0.22);
+  border-color: rgba(255, 159, 10, 0.5);
+  color: #ffb340;
+}
+
+.ca-rate-btn.active.good {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.5);
+  color: #7dd3fc;
+}
+
+.ca-rate-btn.active.easy {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.5);
+  color: #4ade80;
+}
+
+.ca-mini-btn {
+  height: 24px;
+  padding: 0 9px;
+  font-size: 11px;
+}
+
+.ca-chip-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.ca-cat-filter {
+  height: 24px;
+  padding: 0 9px;
+  border-radius: 9999px;
+  border: 1px solid var(--ca-glass-border);
+  background: rgba(255, 255, 255, 0.05);
+  color: var(--ca-text-2);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ca-cat-filter.active {
+  background: rgba(34, 197, 94, 0.18);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #4ade80;
+}
+
+.ca-diff {
+  font-size: 10.5px;
+  font-weight: 700;
+  padding: 2px 7px;
+  border-radius: 9999px;
+}
+
+.ca-diff.easy {
+  color: #4ade80;
+  background: rgba(34, 197, 94, 0.14);
+}
+
+.ca-diff.medium {
+  color: #ffb340;
+  background: rgba(255, 159, 10, 0.14);
+}
+
+.ca-diff.hard {
+  color: #ff6961;
+  background: rgba(255, 69, 58, 0.14);
+}
+
+.ca-cheat-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+.ca-cheat-label {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ca-text-3);
+  margin-bottom: 3px;
+}
+
+.ca-cheat-code {
+  margin: 0;
+  padding: 7px 8px;
+  border-radius: 9px;
+  background: #141416;
+  border: 1px solid var(--ca-glass-border);
+  font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.4;
+  color: #d4d4d8;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.ca-cheat-code.java {
+  color: #86efac;
+  border-color: rgba(34, 197, 94, 0.25);
+}
+
+.ca-timer-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--ca-glass-border);
+}
+
+.ca-timer-clock {
+  font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.ca-todo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Responsive Icon Collapse down to 360px (Zero Horizontal Scroll) */
+@container panel (max-width: 480px) {
+  .ca-collapse-label {
+    display: none;
+  }
+  .ca-kbd {
+    display: none;
+  }
+  .ca-pill {
+    padding: 0 9px;
+  }
+  .ca-pill-run {
+    padding: 0 11px;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ca-glass-bar,
+  .ca-lang-menu,
+  .ca-modal-backdrop,
+  .ca-drawer-backdrop {
+    background: var(--ca-panel);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-pill,
+  .ca-tab,
+  .ca-seg-thumb,
+  .ca-exit-badge,
+  .ca-modal,
+  .ca-lang-menu,
+  .ca-chevron,
+  .ca-lang-option,
+  .ca-drawer,
+  .ca-complexity-pill {
+    transition: none !important;
+    animation: none !important;
+  }
+  .ca-pill:active,
+  .ca-tab:active,
+  .ca-lang-option:active,
+  .ca-complexity-pill:active {
+    transform: none !important;
+  }
+}
+
+/* Inline Tab Rename & Edit Pencil */
+.ca-tab-edit {
+  border: 0;
+  background: transparent;
+  color: var(--ca-text-3);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px;
+  border-radius: 9999px;
+  opacity: 0.72;
+  transition: color 120ms ease, opacity 120ms ease;
+}
+
+.ca-tab-edit:hover {
+  color: var(--ca-text);
+  opacity: 1;
+}
+
+.ca-tab-rename-input {
+  width: 112px;
+  height: 20px;
+  padding: 0 6px;
+  border-radius: 6px;
+  border: 1px solid var(--ca-accent);
+  background: #141416;
+  color: var(--ca-text);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  outline: none;
+}
+
+/* 3-Tab Segmented Control (Output | Input | Dry Run) */
+.ca-segmented-3 .ca-seg-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  padding: 4px 11px;
+}
+
+.ca-seg-thumb-3 {
+  width: calc(33.3333% - 1.33px);
+}
+
+/* Interactive Dry Run Flow Visualizer */
+.ca-dryrun-wrap {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 12px;
+  overflow: auto;
+}
+
+.ca-dryrun-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ca-dryrun-btns {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ca-mini-icon {
+  width: 24px;
+  height: 24px;
+  padding: 0;
+}
+
+.ca-dryrun-scrub {
+  flex: 1 1 140px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ca-dryrun-scrub input[type="range"] {
+  flex: 1;
+  accent-color: var(--ca-accent);
+  cursor: pointer;
+}
+
+.ca-dryrun-count {
+  font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  color: var(--ca-text-2);
+  white-space: nowrap;
+}
+
+.ca-dryrun-banner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 6px 10px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--ca-glass-border);
+  font-size: 11.5px;
+}
+
+.ca-line-chip {
+  padding: 2px 7px;
+  border-radius: 9999px;
+  font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 700;
+  background: rgba(56, 189, 248, 0.16);
+  color: #7dd3fc;
+}
+
+.ca-line-chip.print {
+  background: rgba(34, 197, 94, 0.16);
+  color: #4ade80;
+}
+
+.ca-line-chip.branch {
+  background: rgba(255, 159, 10, 0.18);
+  color: #ffb340;
+}
+
+.ca-dryrun-code {
+  font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 11px;
+  color: #f5f5f7;
+  background: #141416;
+  padding: 2px 6px;
+  border-radius: 6px;
+}
+
+.ca-dryrun-action {
+  color: var(--ca-text-2);
+}
+
+.ca-dryrun-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.ca-dryrun-panel {
+  background: #141416;
+  border: 1px solid var(--ca-glass-border);
+  border-radius: 10px;
+  padding: 7px 9px;
+  overflow: auto;
+}
+
+.ca-dryrun-heading {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ca-text-3);
+  margin-bottom: 6px;
+}
+
+.ca-dryrun-empty {
+  font-size: 11.5px;
+  color: var(--ca-text-3);
+}
+
+.ca-var-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ca-var-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--ca-glass-border);
+  background: rgba(255, 255, 255, 0.05);
+  font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 11.5px;
+}
+
+.ca-var-chip.changed {
+  border-color: rgba(34, 197, 94, 0.55);
+  background: rgba(34, 197, 94, 0.14);
+}
+
+.ca-var-name {
+  color: #7dd3fc;
+  font-weight: 600;
+}
+
+.ca-var-val {
+  color: #f5f5f7;
+}
+
+.ca-dryrun-out {
+  margin: 0;
+  font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 11.5px;
+  line-height: 1.45;
+  color: #86efac;
+  white-space: pre-wrap;
+}
+
+/* Folder Sync Pill & Explorer List */
+.ca-pill-synced {
+  border-color: rgba(34, 197, 94, 0.42);
+  background: rgba(34, 197, 94, 0.12);
+  color: #86efac;
+}
+
+.ca-folder-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 9999px;
+  background: var(--ca-text-3);
+  flex-shrink: 0;
+}
+
+.ca-folder-dot.on {
+  background: var(--ca-accent);
+}
+
+.ca-folder-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 260px;
+  overflow-y: auto;
+}
+
+.ca-folder-item {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 7px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--ca-glass-border);
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--ca-text);
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background 120ms ease;
+}
+
+.ca-folder-item:hover {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+/* Apple HIG Selection Hygiene (Zero harsh blue selection in menus/chrome) */
+::selection {
+  background: rgba(34, 197, 94, 0.28);
+  color: #f5f5f7;
+}
+
+.ca-header,
+.ca-tabs-bar,
+.ca-console-bar,
+.ca-footer,
+.ca-lang-menu,
+.ca-lang-option,
+.ca-settings-menu,
+.ca-settings-option,
+.ca-modal,
+.ca-drawer-header,
+.ca-desk-tabs,
+.ca-dryrun-controls {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.ca-console-body,
+.ca-cheat-code,
+.ca-dryrun-out,
+.ca-dryrun-code,
+.ca-input,
+.ca-stdin-area,
+.ca-tab-rename-input {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.ca-pill-wrap-on {
+  border-color: rgba(45, 212, 191, 0.4);
+  background: rgba(45, 212, 191, 0.12);
+  color: #99f6e4;
+}
+
+/* Sleek Apple HIG Dark Mode Translucent Scrollbars (zero bright white Windows bars) */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+}
+
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+*::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.2);
+  border-radius: 9999px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.34);
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+
+/* ==========================================================================
+   YapNCode v2.3.0 — Apple HIG Typography (Non-Editor), Dynamic Responsive
+   Container Scaling & Smart Stdin Prompt UX
+   ========================================================================== */
+
+:root {
+  --ca-font-ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif;
+  --ca-font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Inter", "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --ca-font-rounded: "SF Pro Rounded", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable", system-ui, sans-serif;
+
+  /* Fluid Apple HIG Dynamic Type & Control Scale (cqi-responsive) */
+  --ca-text-title: clamp(15px, 2.7cqi, 18.5px);
+  --ca-text-brand: clamp(13px, 2.2cqi, 15px);
+  --ca-text-body: clamp(12px, 1.9cqi, 13.5px);
+  --ca-text-control: clamp(11.5px, 1.8cqi, 12.8px);
+  --ca-text-caption: clamp(10.5px, 1.55cqi, 11.5px);
+  --ca-pill-h: clamp(28px, 4.4cqi, 31px);
+  --ca-pad-x: clamp(8px, 1.9cqi, 14px);
+  --ca-gap: clamp(5px, 1.25cqi, 8px);
+}
+
+/* Apply Apple HIG SF Pro typography to all UI chrome (Monaco .monaco-editor stays untouched) */
+html, body, #root,
+.ca-shell,
+.ca-header,
+.ca-tabs-bar,
+.ca-console-bar,
+.ca-footer,
+.ca-pill,
+.ca-tab,
+.ca-seg-btn,
+.ca-lang-menu,
+.ca-lang-option,
+.ca-modal,
+.ca-drawer,
+.ca-study-card,
+.ca-desk-tabs,
+button,
+input:not(.monaco-editor input),
+select {
+  font-family: var(--ca-font-ui);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Optical display tracking for titles & brand */
+.ca-brand,
+.ca-modal h2,
+.ca-modal h3,
+.ca-drawer-title {
+  font-family: var(--ca-font-display);
+  letter-spacing: -0.022em;
+  line-height: 1.25;
+}
+
+.ca-brand {
+  font-size: var(--ca-text-brand);
+  font-weight: 650;
+}
+
+.ca-modal h2,
+.ca-drawer-title {
+  font-size: var(--ca-text-title);
+  font-weight: 650;
+}
+
+/* Fluid dynamic sizing for chrome bars, pills, tabs & segmented controls */
+.ca-header {
+  padding: clamp(7px, 1.4cqi, 10px) var(--ca-pad-x);
+  gap: var(--ca-gap);
+}
+
+.ca-header-left,
+.ca-header-right,
+.ca-footer-left,
+.ca-footer-right {
+  gap: var(--ca-gap);
+}
+
+.ca-pill {
+  height: var(--ca-pill-h);
+  padding: 0 clamp(9px, 1.8cqi, 13px);
+  font-size: var(--ca-text-control);
+  font-weight: 560;
+  letter-spacing: -0.01em;
+}
+
+.ca-pill-run {
+  font-weight: 650;
+  letter-spacing: -0.012em;
+  padding: 0 clamp(11px, 2cqi, 15px);
+}
+
+.ca-pill-icon {
+  width: var(--ca-pill-h);
+  padding: 0;
+}
+
+.ca-tabs-bar {
+  padding: clamp(5px, 1cqi, 7px) var(--ca-pad-x);
+  gap: clamp(5px, 1cqi, 7px);
+}
+
+.ca-tab {
+  font-size: var(--ca-text-control);
+  font-weight: 520;
+  letter-spacing: -0.008em;
+  padding: 0 clamp(8px, 1.5cqi, 11px);
+  height: clamp(26px, 4cqi, 29px);
+}
+
+.ca-console-bar {
+  padding: clamp(6px, 1.2cqi, 8px) var(--ca-pad-x);
+  gap: var(--ca-gap);
+  flex-wrap: wrap;
+}
+
+.ca-console-meta {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.ca-seg-btn {
+  font-size: var(--ca-text-control);
+  font-weight: 560;
+  letter-spacing: -0.008em;
+}
+
+.ca-running-label {
+  font-size: var(--ca-text-caption);
+  color: var(--ca-text-2);
+  font-weight: 500;
+}
+
+.ca-console-empty {
+  font-family: var(--ca-font-ui);
+  font-size: var(--ca-text-body);
+  line-height: 1.5;
+  color: var(--ca-text-2);
+}
+
+/* Tabular rounded numerals for metrics, counters, complexity & exit codes */
+.ca-complexity-pill,
+.ca-exit-badge,
+.ca-dryrun-count,
+.ca-line-chip,
+.ca-saved-status {
+  font-family: var(--ca-font-rounded);
+  font-variant-numeric: tabular-nums;
+  font-size: var(--ca-text-caption);
+  letter-spacing: 0.005em;
+}
+
+.ca-footer {
+  padding: clamp(7px, 1.3cqi, 9px) var(--ca-pad-x);
+  gap: var(--ca-gap);
+}
+
+/* Smart Stdin Status Dots on Input Tab */
+.ca-stdin-dot {
+  width: 6.5px;
+  height: 6.5px;
+  border-radius: 9999px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.ca-stdin-dot.needed {
+  background: #ff9f0a;
+  box-shadow: 0 0 0 3px rgba(255, 159, 10, 0.22);
+  animation: caPulseAmber 2s ease-in-out infinite;
+}
+
+.ca-stdin-dot.ready {
+  background: #30d158;
+  box-shadow: 0 0 0 2.5px rgba(48, 209, 88, 0.22);
+}
+
+@keyframes caPulseAmber {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.65; transform: scale(0.9); }
+}
+
+/* Apple HIG Smart Input Prompt (prevents Java NoSuchElementException / EOF crashes) */
+.ca-stdin-prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: clamp(10px, 1.8cqi, 13px);
+  border-radius: 14px;
+  border: 1px solid rgba(255, 159, 10, 0.34);
+  background: linear-gradient(180deg, rgba(255, 159, 10, 0.08), rgba(28, 28, 32, 0.86));
+  animation: caMenuPop 200ms var(--ca-spring) both;
+}
+
+.ca-stdin-prompt-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.ca-stdin-prompt-title {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: var(--ca-font-display);
+  font-size: var(--ca-text-body);
+  font-weight: 650;
+  letter-spacing: -0.015em;
+  color: var(--ca-text);
+}
+
+.ca-stdin-reader-chip {
+  font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 10.5px;
+  font-weight: 500;
+  padding: 2px 7px;
+  border-radius: 9999px;
+  background: rgba(255, 159, 10, 0.14);
+  color: #ffd60a;
+  border: 1px solid rgba(255, 159, 10, 0.26);
+}
+
+.ca-stdin-prompt-desc {
+  margin: 0;
+  font-family: var(--ca-font-ui);
+  font-size: var(--ca-text-control);
+  line-height: 1.45;
+  color: var(--ca-text-2);
+}
+
+.ca-stdin-samples {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.ca-stdin-samples-label {
+  font-size: var(--ca-text-caption);
+  color: var(--ca-text-2);
+  font-weight: 500;
+}
+
+.ca-sample-chip {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
+  color: #f5f5f7;
+  font-family: var(--ca-font-ui);
+  font-size: 11.5px;
+  font-weight: 520;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, transform 120ms ease;
+}
+
+.ca-sample-chip:hover {
+  background: rgba(48, 209, 88, 0.16);
+  border-color: rgba(48, 209, 88, 0.45);
+  color: #bbf7d0;
+}
+
+.ca-sample-chip:active {
+  transform: scale(0.96);
+}
+
+.ca-stdin-prompt-area {
+  width: 100%;
+  min-height: 52px;
+  resize: vertical;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: #141416;
+  color: var(--ca-text);
+  font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.45;
+  outline: none;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.ca-stdin-prompt-area:focus {
+  border-color: var(--ca-accent);
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.22);
+}
+
+.ca-stdin-prompt-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ca-stdin-tab-wrap {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+/* Friendly EOF / NoSuchElementException Recovery Card */
+.ca-eof-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  padding: 9px 12px;
+  margin-bottom: 10px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 159, 10, 0.36);
+  background: rgba(255, 159, 10, 0.1);
+}
+
+.ca-eof-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--ca-font-ui);
+  font-size: var(--ca-text-control);
+  color: var(--ca-text);
+}
+
+.ca-eof-text strong {
+  font-weight: 650;
+  color: #ffd60a;
+}
+
+.ca-eof-text span {
+  color: var(--ca-text-2);
+  font-size: var(--ca-text-caption);
+}
+
+.ca-eof-text code {
+  font-family: "SF Mono", "Cascadia Code", Consolas, monospace;
+  color: #f5f5f7;
+}
+
+/* ==========================================================================
+   Dynamic Container Queries (@container panel) — Fluid at Every Split Width
+   ========================================================================== */
+
+@container panel (max-width: 560px) {
+  .ca-collapse-label {
+    display: none;
+  }
+
+  .ca-header-right .ca-pill:not(.ca-pill-run):not(.ca-pill-icon) {
+    padding: 0 9px;
+  }
+
+  .ca-dryrun-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@container panel (max-width: 440px) {
+  .ca-brand span {
+    display: none;
+  }
+
+  .ca-console-bar {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .ca-console-meta {
+    justify-content: space-between;
+  }
+
+  .ca-modal {
+    width: 94cqi;
+    padding: 14px;
+    border-radius: 16px;
+  }
+}
+
+@container panel (min-width: 720px) {
+  .ca-header {
+    padding: 10px 16px;
+  }
+
+  .ca-tabs-bar,
+  .ca-console-bar,
+  .ca-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+}
+
+/* Apple HIG Accessibility: Reduced Motion & Reduced Transparency */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .ca-glass-bar,
+  .ca-lang-menu,
+  .ca-settings-menu,
+  .ca-modal {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    background: #1c1c1e !important;
+  }
+}
+
+/* ==========================================================================
+   YapNCode v2.4.0 — Real Bundled UI Font Redesign, Visible Dual Monaco
+   Scrollbars, Apple HIG Capsule Switches & Refined Motion/AX Polish
+   ========================================================================== */
+
+:root {
+  --ca-font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI Variable Display", sans-serif;
+  --ca-font-ui: "DM Sans", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI Variable Text", sans-serif;
+  --ca-font-rounded: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+}
+
+/* Always-visible, tactile Apple HIG Horizontal + Vertical Scrollbars in Monaco */
+.ca-editor-wrap .monaco-scrollable-element > .scrollbar.vertical,
+.ca-editor-wrap .monaco-scrollable-element > .scrollbar.horizontal {
+  background: rgba(255, 255, 255, 0.04) !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.ca-editor-wrap .monaco-scrollable-element > .scrollbar.vertical {
+  border-left: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.ca-editor-wrap .monaco-scrollable-element > .scrollbar.horizontal {
+  border-top: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.ca-editor-wrap .monaco-scrollable-element > .scrollbar > .slider {
+  background: rgba(255, 255, 255, 0.26) !important;
+  border-radius: 9999px !important;
+  transition: background 150ms ease !important;
+}
+
+.ca-editor-wrap .monaco-scrollable-element > .scrollbar > .slider:hover,
+.ca-editor-wrap .monaco-scrollable-element > .scrollbar > .slider.active {
+  background: rgba(255, 255, 255, 0.46) !important;
+}
+
+/* Apple HIG Capsule Toggle Switches in Settings */
+.ca-switch-row {
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.ca-switch-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.ca-switch-copy label {
+  font-family: var(--ca-font-ui);
+  font-size: var(--ca-text-body);
+  font-weight: 560;
+  color: var(--ca-text);
+  cursor: pointer;
+}
+
+.ca-switch-sub {
+  font-family: var(--ca-font-ui);
+  font-size: var(--ca-text-caption);
+  color: var(--ca-text-2);
+}
+
+.ca-switch {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  width: 42px;
+  height: 24px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.ca-switch input {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  cursor: pointer;
+}
+
+.ca-switch-track {
+  position: relative;
+  width: 42px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #39393d;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: background 220ms cubic-bezier(0.32, 0.72, 0, 1), border-color 220ms ease;
+}
+
+.ca-switch-track::after {
+  content: "";
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 18px;
+  height: 18px;
+  border-radius: 9999px;
+  background: #ffffff;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.35);
+  transition: transform 240ms var(--ca-spring);
+}
+
+.ca-switch input:checked + .ca-switch-track {
+  background: #30d158;
+  border-color: rgba(48, 209, 88, 0.6);
+}
+
+.ca-switch input:checked + .ca-switch-track::after {
+  transform: translateX(18px);
+}
+
+.ca-switch input:focus-visible + .ca-switch-track {
+  outline: 2px solid #30d158;
+  outline-offset: 2px;
+}
+
+/* Smooth Apple HIG Modal & Drawer Entrance + Interactive Micro-Polish */
+.ca-modal {
+  animation: caModalIn 260ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes caModalIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ca-tab {
+  transition: background 160ms cubic-bezier(0.32, 0.72, 0, 1), border-color 160ms ease, color 160ms ease, transform 120ms ease;
+}
+
+.ca-tab:active {
+  transform: scale(0.97);
+}
+
+/* ==========================================================================
+   YapNCode v2.5.0 — Fix Dry Run Step Icon Padding + Apple HIG / Linear-Grade
+   60fps GPU-Composited Microinteractions & Microanimations
+   ========================================================================== */
+
+/* Fix .ca-mini-icon padding override so Dry Run step icons (|<, <, >, >|) render crisply */
+.ca-pill.ca-mini-icon {
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.ca-pill.ca-mini-icon svg,
+.ca-pill.ca-pill-icon svg {
+  flex-shrink: 0;
+  transition: transform 220ms var(--ca-spring);
+}
+
+.ca-pill.ca-mini-btn {
+  height: 28px;
+  padding: 0 11px;
+}
+
+/* 1. Semantic Icon Micro-Motion on Hover & Press */
+.ca-pill[data-micro="gear"]:hover svg {
+  transform: rotate(45deg);
+}
+.ca-pill[data-micro="gear"]:active svg {
+  transform: rotate(90deg) scale(0.92);
+}
+
+.ca-pill[data-micro="plus"]:hover svg {
+  transform: rotate(90deg) scale(1.08);
+}
+
+.ca-pill[data-micro="rewind"]:hover svg {
+  transform: rotate(-32deg);
+}
+.ca-pill[data-micro="rewind"]:active svg {
+  transform: rotate(-68deg) scale(0.92);
+}
+
+.ca-pill[data-micro="download"]:hover svg {
+  transform: translateY(1.8px);
+}
+
+.ca-pill[data-micro="bookmark"]:hover svg {
+  transform: translateY(1.5px) scale(1.06);
+}
+
+.ca-pill.ca-nudge-left:hover svg {
+  transform: translateX(-2px);
+}
+.ca-pill.ca-nudge-right:hover svg {
+  transform: translateX(2px);
+}
+
+/* 2. Primary Run Pill Tactile Lift + Shimmer Sweep while Executing */
+.ca-pill-run {
+  position: relative;
+  overflow: hidden;
+  transition: transform 140ms var(--ca-spring), background 160ms ease, box-shadow 200ms ease;
+}
+
+.ca-pill-run:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 14px rgba(34, 197, 94, 0.32);
+}
+
+.ca-pill-run:active:not(:disabled) {
+  transform: translateY(0) scale(0.96);
+  box-shadow: 0 1px 4px rgba(34, 197, 94, 0.22);
+}
+
+.ca-pill-run.ca-is-running::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 25%, rgba(255, 255, 255, 0.38) 50%, transparent 75%);
+  transform: translateX(-100%);
+  animation: caRunShimmer 1.15s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes caRunShimmer {
+  to {
+    transform: translateX(100%);
+  }
+}
+
+/* 3. Segmented Control Spring Glide & Tab Entrance Micro-Pop */
+.ca-seg-thumb {
+  transition: transform 280ms var(--ca-spring);
+}
+
+.ca-tab {
+  animation: caTabIn 200ms var(--ca-spring) both;
+}
+
+@keyframes caTabIn {
+  from {
+    opacity: 0;
+    transform: translateY(3px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ca-tab-edit,
+.ca-tab-close {
+  transition: opacity 140ms ease, transform 160ms var(--ca-spring), color 140ms ease;
+}
+
+.ca-tab-edit:hover,
+.ca-tab-close:hover {
+  transform: scale(1.14);
+}
+
+/* 4. Living Dry Run Step Glide + Changed Variable Pop */
+.ca-dryrun-banner {
+  animation: caStepGlide 180ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes caStepGlide {
+  from {
+    opacity: 0.55;
+    transform: translateX(5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ca-var-chip {
+  transition: transform 200ms var(--ca-spring), background 200ms ease, border-color 200ms ease;
+}
+
+.ca-var-chip.changed {
+  animation: caVarPop 320ms var(--ca-spring) both;
+}
+
+@keyframes caVarPop {
+  0% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(48, 209, 88, 0.45);
+  }
+  55% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 4px rgba(48, 209, 88, 0.14);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(48, 209, 88, 0);
+  }
+}
+
+/* 5. Dry Run Range Scrubber Tactile Thumb */
+.ca-dryrun-scrub input[type="range"]::-webkit-slider-thumb {
+  transition: transform 160ms var(--ca-spring), box-shadow 160ms ease;
+}
+
+.ca-dryrun-scrub input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  box-shadow: 0 0 0 5px rgba(48, 209, 88, 0.22);
+}
+
+/* 6. Exit Badge Pop, Card Lift & Drawer Slide-In */
+.ca-exit-badge {
+  animation: caBadgePop 240ms var(--ca-spring) both;
+}
+
+@keyframes caBadgePop {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.ca-drawer {
+  animation: caDrawerIn 260ms cubic-bezier(0.32, 0.72, 0, 1) both;
+}
+
+@keyframes caDrawerIn {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.ca-folder-item,
+.ca-study-card {
+  transition: transform 180ms cubic-bezier(0.32, 0.72, 0, 1), background 160ms ease, border-color 160ms ease;
+}
+
+.ca-folder-item:hover {
+  transform: translateX(2px);
+}
+
+/* ==========================================================================
+   YapNCode v2.6.0 — Keyline Icons Outline->Fill Morph + Zafarlab Halftone
+   Dot-Matrix Radial Glow Aura + Liquid Glass Specular Sheen
+   ========================================================================== */
+
+[data-kl="amber"]  { --kl-accent: #ff9f0a; --kl-glow: rgba(255, 159, 10, 0.34); }
+[data-kl="sky"]    { --kl-accent: #38bdf8; --kl-glow: rgba(56, 189, 248, 0.34); }
+[data-kl="rose"]   { --kl-accent: #fb7185; --kl-glow: rgba(251, 113, 133, 0.36); }
+[data-kl="cyan"]   { --kl-accent: #22d3ee; --kl-glow: rgba(34, 211, 238, 0.34); }
+[data-kl="mint"]   { --kl-accent: #30d158; --kl-glow: rgba(48, 209, 88, 0.36); }
+[data-kl="violet"] { --kl-accent: #a78bfa; --kl-glow: rgba(167, 139, 250, 0.36); }
+[data-kl="purple"] { --kl-accent: #c084fc; --kl-glow: rgba(192, 132, 252, 0.36); }
+[data-kl="blue"]   { --kl-accent: #60a5fa; --kl-glow: rgba(96, 165, 250, 0.34); }
+
+/* Keyline two-tone plate: subtle idle tint -> solid vibrant fill bloom on hover/active */
+.kl-icon {
+  position: relative;
+  z-index: 1;
+  transition: transform 240ms var(--ca-spring), filter 220ms ease;
+}
+
+.kl-icon .kl-plate {
+  fill-opacity: 0.16;
+  transition: fill-opacity 220ms cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Keyline pills: clean colored icons, zero halftone/splash aura */
+.ca-pill[data-kl] > *,
+.ca-seg-btn[data-kl] > * {
+  position: relative;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   YapNCode v2.7.0 — Apple HIG Liquid Glass Prominent Blue Pills +
+   True Animated Keyline Outline->Solid Fill Morph + 60fps Canvas Halftone Ripple
+   ========================================================================== */
+
+
+
+/* Apple HIG Liquid Glass Prominent Primary Action (Run & Dry Run Play)
+   Follows apple-design tokens: --accent-fill #0974df with #ffffff ink (4.7:1+ contrast),
+   frosted specular top-rim highlight, inner illumination on press. */
+.ca-pill-run {
+  background: linear-gradient(180deg, rgba(24, 144, 255, 0.92) 0%, rgba(9, 116, 223, 0.96) 100%) !important;
+  color: #ffffff !important;
+  border: 1px solid rgba(255, 255, 255, 0.24) !important;
+  backdrop-filter: blur(18px) saturate(1.5);
+  -webkit-backdrop-filter: blur(18px) saturate(1.5);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.22),
+    0 2px 10px -2px rgba(9, 116, 223, 0.45) !important;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.22);
+}
+
+.ca-pill-run:hover:not(:disabled) {
+  background: linear-gradient(180deg, rgba(46, 158, 255, 0.96) 0%, rgba(10, 132, 255, 0.98) 100%) !important;
+  border-color: rgba(255, 255, 255, 0.36) !important;
+  transform: translateY(-1px) scale(1.015);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.44),
+    0 6px 20px -4px rgba(10, 132, 255, 0.56) !important;
+}
+
+.ca-pill-run:active:not(:disabled) {
+  transform: translateY(0) scale(0.955);
+  background: linear-gradient(180deg, rgba(64, 169, 255, 1) 0%, rgba(9, 116, 223, 1) 100%) !important;
+  box-shadow:
+    inset 0 0 14px rgba(255, 255, 255, 0.36),
+    0 2px 8px rgba(10, 132, 255, 0.38) !important;
+}
+
+.ca-pill-run svg {
+  color: #ffffff;
+  stroke: #ffffff;
+}
+
+/* Harmonize Dry Run scrubber thumb with Apple System Blue */
+.ca-dryrun-scrub input[type="range"]::-webkit-slider-thumb {
+  background: #0a84ff !important;
+  border: 2px solid rgba(255, 255, 255, 0.9) !important;
+  box-shadow: 0 2px 8px rgba(10, 132, 255, 0.55) !important;
+}
+.ca-dryrun-scrub input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.2);
+  box-shadow: 0 0 0 5px rgba(10, 132, 255, 0.25), 0 2px 10px rgba(10, 132, 255, 0.65) !important;
+}
+
+
+
+/* True Zafarlab Outline -> Solid Fill Morph:
+   At rest: calm monochrome Apple Liquid Glass outline (plate hidden & scaled down).
+   On hover/active: plate springs open from center into vibrant solid fill + elastic pop! */
+.ca-pill[data-kl]:not(.ca-pill-run) .kl-icon,
+.ca-seg-btn[data-kl] .kl-icon {
+  color: rgba(255, 255, 255, 0.84);
+  transition: transform 280ms var(--ca-spring), filter 220ms ease;
+}
+
+.ca-pill[data-kl]:not(.ca-pill-run) .kl-icon .kl-plate,
+.ca-seg-btn[data-kl] .kl-icon .kl-plate {
+  fill-opacity: 0 !important;
+  transform-box: fill-box;
+  transform-origin: center;
+  transform: scale(0.32);
+  transition:
+    fill-opacity 240ms cubic-bezier(0.32, 0.72, 0, 1),
+    transform 340ms var(--ca-spring);
+}
+
+.ca-pill[data-kl]:not(.ca-pill-run):hover .kl-icon,
+.ca-pill[data-kl]:not(.ca-pill-run):focus-visible .kl-icon,
+.ca-pill[data-kl].ca-pill-synced .kl-icon,
+.ca-seg-btn[data-kl]:hover .kl-icon,
+.ca-seg-btn[data-kl].active .kl-icon {
+  animation: caKlPop 380ms var(--ca-spring) forwards;
+}
+
+.ca-pill[data-kl]:not(.ca-pill-run):hover .kl-icon .kl-plate,
+.ca-pill[data-kl]:not(.ca-pill-run):focus-visible .kl-icon .kl-plate,
+.ca-pill[data-kl].ca-pill-synced .kl-icon .kl-plate,
+.ca-seg-btn[data-kl]:hover .kl-icon .kl-plate,
+.ca-seg-btn[data-kl].active .kl-icon .kl-plate {
+  fill-opacity: 0.96 !important;
+  transform: scale(1.04) !important;
+}
+
+@keyframes caKlPop {
+  0% { transform: scale(1); }
+  30% { transform: scale(0.86); }
+  68% { transform: scale(1.16); }
+  100% { transform: scale(1.06); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-pill[data-kl]:hover .kl-icon,
+  .ca-seg-btn[data-kl]:hover .kl-icon,
+  .ca-seg-btn[data-kl].active .kl-icon {
+    animation: none !important;
+    transform: scale(1.04);
+  }
+}
+
+
+/* ==========================================================================
+   YapNCode v2.8.0 — Apple HIG Liquid Glass Unification for Console Controls:
+   - Complexity badge: calm neutral frosted glass (no loud cyan box)
+   - Dry Run step buttons: frosted Liquid Glass specular pills
+   - Dry Run range slider: Apple HIG Liquid Glass white knob + System Blue track
+   - Dry Run variable chips: neutral frosted glass + Apple --accent-text (#3f9eff)
+   ========================================================================== */
+
+/* 1. Complexity Pill (T O(N) · S O(1)) — Calm Neutral Liquid Glass */
+.ca-complexity-pill,
+.ca-complexity-badge {
+  background: rgba(255, 255, 255, 0.065) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  color: rgba(235, 235, 245, 0.78) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+  font-variant-numeric: tabular-nums;
+}
+
+/* 2. Dry Run Step Control Buttons (|<, <, >, >|) — Frosted Liquid Glass Pills */
+.ca-dryrun-btns .ca-pill.ca-mini-icon {
+  background: rgba(255, 255, 255, 0.075) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+  backdrop-filter: blur(12px) saturate(1.3);
+  -webkit-backdrop-filter: blur(12px) saturate(1.3);
+}
+
+.ca-dryrun-btns .ca-pill.ca-mini-icon:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.14) !important;
+  border-color: rgba(10, 132, 255, 0.45) !important;
+}
+
+/* 3. Dry Run Range Scrubber — True Apple HIG Liquid Glass White Knob + System Blue */
+.ca-dryrun-scrub input[type="range"] {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  accent-color: #0a84ff !important;
+  height: 4px !important;
+  border-radius: 999px !important;
+  background: rgba(255, 255, 255, 0.16) !important;
+  outline: none;
+}
+
+.ca-dryrun-scrub input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ca-dryrun-scrub input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none !important;
+  appearance: none !important;
+  width: 14px !important;
+  height: 14px !important;
+  margin-top: -5px !important;
+  border-radius: 50% !important;
+  background: linear-gradient(180deg, #ffffff 0%, #e5e5ea 100%) !important;
+  border: 2px solid #0a84ff !important;
+  box-shadow:
+    0 1px 4px rgba(0, 0, 0, 0.45),
+    0 0 0 2px rgba(10, 132, 255, 0.24) !important;
+  cursor: pointer;
+}
+
+.ca-dryrun-scrub input[type="range"]::-webkit-slider-thumb:hover {
+  transform: scale(1.18);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.5),
+    0 0 0 4px rgba(10, 132, 255, 0.34) !important;
+}
+
+/* 4. Dry Run Variables Chip — Calm Frosted Liquid Glass + Apple Blue --accent-text */
+.ca-var-chip {
+  background: rgba(255, 255, 255, 0.065) !important;
+  border: 1px solid rgba(255, 255, 255, 0.13) !important;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+  color: #f5f5f7 !important;
+}
+
+.ca-var-chip.changed {
+  background: rgba(10, 132, 255, 0.14) !important;
+  border-color: rgba(10, 132, 255, 0.44) !important;
+  animation: caVarPopBlue 320ms var(--ca-spring) both !important;
+}
+
+.ca-var-chip .ca-var-name,
+.ca-var-chip strong,
+.ca-var-chip b {
+  color: #3f9eff !important;
+}
+
+@keyframes caVarPopBlue {
+  0% {
+    transform: scale(0.92);
+    box-shadow: 0 0 0 0 rgba(10, 132, 255, 0.48);
+  }
+  55% {
+    transform: scale(1.06);
+    box-shadow: 0 0 0 4px rgba(10, 132, 255, 0.16);
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(10, 132, 255, 0);
+  }
+}
+
+/* Also harmonize Dry Run Line pill with Apple Liquid Glass Blue */
+.ca-dryrun-line-pill {
+  background: rgba(10, 132, 255, 0.16) !important;
+  border: 1px solid rgba(10, 132, 255, 0.34) !important;
+  color: #5cb8ff !important;
+}
+
+
+/* ==========================================================================
+   v3.7.0 — Reusable Liquid-Glass CustomDropdown Portal + Editor Settings
+   ========================================================================== */
+
+.ca-dropdown-trigger-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  overflow: hidden;
+}
+
+.ca-dropdown-trigger-label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ca-settings-trigger:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.ca-dropdown-portal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  max-height: min(320px, calc(100vh - 16px));
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.ca-dropdown-portal.ca-dropdown-flipped {
+  transform-origin: bottom left;
+  animation: caMenuPopUp 220ms var(--ca-spring) both;
+}
+
+@keyframes caMenuPopUp {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ca-dropdown-list {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  overflow-y: auto;
+}
+
+.ca-dropdown-highlight {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.11);
+  box-shadow: 0 0 0 0.5px rgba(255, 255, 255, 0.08) inset;
+  pointer-events: none;
+  z-index: 0;
+  transition: transform 200ms var(--ca-spring), height 200ms var(--ca-spring);
+}
+
+.ca-dropdown-portal .ca-lang-option {
+  position: relative;
+  z-index: 1;
+}
+
+.ca-dropdown-portal .ca-lang-option:hover {
+  background: transparent;
+}
+
+.ca-dropdown-portal .ca-lang-option.active {
+  background: rgba(34, 197, 94, 0.14);
+}
+
+.ca-dropdown-opt-right {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.ca-dropdown-default-tag {
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  color: var(--ca-text-2);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 999px;
+  padding: 1px 6px;
+  line-height: 1.4;
+}
+
+.ca-dropdown-desc-footer {
+  margin-top: 6px;
+  padding: 8px 10px 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--ca-text-2);
+  word-wrap: break-word;
+}
+
+/* Settings Modal Editor Section */
+.ca-settings-modal {
+  width: min(460px, calc(100vw - 24px));
+  max-height: min(88vh, 700px);
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-sizing: border-box;
+}
+
+.ca-settings-section {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 4px;
+  padding: 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.035);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-sizing: border-box;
+}
+
+.ca-settings-section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.ca-settings-section-head h3 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  color: var(--ca-text);
+}
+
+.ca-editor-setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ca-editor-dropdown-field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  margin: 0;
+}
+
+.ca-editor-dropdown-field label {
+  font-family: var(--ca-font-ui);
+  font-size: var(--ca-text-body);
+  font-weight: 560;
+  color: var(--ca-text);
+}
+
+.ca-editor-dropdown-field.is-disabled label,
+.ca-editor-dropdown-field.is-disabled .ca-switch-sub {
+  opacity: 0.5;
+}
+
+/* Number Stepper (- / input / +) */
+.ca-stepper {
+  display: inline-flex;
+  align-items: center;
+  height: 32px;
+  border-radius: 10px;
+  background: #181818;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.ca-stepper:focus-within {
+  border-color: var(--ca-accent);
+  box-shadow: 0 0 0 2px rgba(34, 197, 94, 0.22);
+}
+
+.ca-stepper-btn {
+  width: 30px;
+  height: 100%;
+  border: 0;
+  background: transparent;
+  color: var(--ca-text);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 120ms ease, opacity 120ms ease;
+}
+
+.ca-stepper-btn:hover:not(:disabled) {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.ca-stepper-btn:active:not(:disabled) {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.ca-stepper-btn:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.ca-stepper-input {
+  width: 44px;
+  height: 100%;
+  border: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.1);
+  border-right: 1px solid rgba(255, 255, 255, 0.1);
+  background: transparent;
+  color: var(--ca-text);
+  font-family: var(--ca-font-mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  text-align: center;
+  outline: none;
+  -moz-appearance: textfield;
+}
+
+.ca-stepper-input::-webkit-outer-spin-button,
+.ca-stepper-input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Minimap scroll-only autohide (Monaco 0.52.2 minimap.autohide is boolean-only) */
+.ca-minimap-scroll-autohide .monaco-editor .minimap {
+  opacity: 0;
+  transition: opacity 180ms ease;
+  pointer-events: none;
+}
+
+.ca-minimap-scroll-autohide.ca-editor-scrolling .monaco-editor .minimap,
+.ca-minimap-scroll-autohide .monaco-editor .minimap:hover {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ca-dropdown-portal,
+  .ca-dropdown-portal.ca-dropdown-flipped {
+    animation: none !important;
+  }
+  .ca-dropdown-highlight,
+  .ca-chevron,
+  .ca-minimap-scroll-autohide .monaco-editor .minimap {
+    transition: none !important;
+  }
+}
+
+@media (max-width: 400px) {
+  .ca-settings-modal {
+    width: calc(100vw - 16px);
+    padding: 14px;
+  }
+  .ca-settings-section {
+    padding: 10px;
+  }
+  .ca-pair-banner {
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+}
