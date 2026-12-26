@@ -4,7 +4,7 @@
 
 <p align="center">
   <strong>bro stop alt-tabbing every 5 seconds during a tutorial 💀</strong><br />
-  YapNCode slaps Monaco 0.52.2 right next to your YouTube video. same tab, draggable split, 6 languages, zero tab chaos.
+  YapNCode slaps Monaco 0.52.2 right next to your YouTube video.<br> same tab, draggable split, 6 languages, zero tab chaos.
 </p>
 
 <p align="center">
