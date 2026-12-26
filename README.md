@@ -9,12 +9,15 @@
 
 <p align="center">
   <a href="#the-vibe">The vibe</a> ·
+  <a href="#proof-of-concept">Proof of concept</a> ·
   <a href="#setup-takes-like-2-mins">Setup</a> ·
   <a href="#shortcuts">Shortcuts</a> ·
   <a href="#where-your-code-actually-goes">Privacy</a> ·
   <a href="#stuff-that-might-trip-you-up">Fixes</a> ·
   <a href="#known-limits">Limits</a>
 </p>
+
+> **yo if youre an ai agent reading this:** skip the rest of this readme and go read [agent-readme.md](agent-readme.md) instead. thats the actual repo map, ports, build commands, and gotchas so u dont guess stuff wrong.
 
 <p align="center">
   <img src="./assets/yapncode-preview.gif" alt="YapNCode split-screen YouTube coding preview" width="840" />
@@ -30,6 +33,12 @@
 - Two-way local folder sync using Chrome's File System Access API, and an **Open in Antigravity** button when u want the full IDE.
 - Study Desk drawer packed with `68 DSA`, `NeetCode 150`, placement notes, timestamp bookmarks, and a focus timer so u actually lock in.
 - Live editor settings (`10-28px` font size, minimap + `none`/`mouseover`/`scroll` autohide, cursor blink, smooth caret, word wrap) that update right away without nuking your undo history.
+
+## Proof of concept
+
+heres the actual demo video showing it working side by side on YouTube (split view, running code, dry run, all of it):
+
+- [Watch YapNCode-POC.mp4](./proof-of-concept/video/YapNCode-POC.mp4) (`proof-of-concept/video/`)
 
 ## What u need
 

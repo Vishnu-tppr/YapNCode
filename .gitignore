@@ -26,8 +26,11 @@ workspaces/
 *.patch
 *.diff
 *.mp4
+!proof-of-concept/video/*.mp4
 *.webm
+!proof-of-concept/video/*.webm
 *.mov
+!proof-of-concept/video/*.mov
 *.gif
 !assets/*.gif
 screenshots/
