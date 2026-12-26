@@ -38,7 +38,7 @@
 
 heres the actual demo video showing it working side by side on YouTube (split view, running code, dry run, all of it):
 
-- [Watch YapNCode-POC.mp4](./proof-of-concept/video/YapNCode-POC.mp4) (`proof-of-concept/video/`)
+https://github.com/user-attachments/assets/f4b31313-bfa6-4dfc-93d4-e2fd96196f0f
 
 ## What u need
 
