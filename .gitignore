@@ -5,6 +5,7 @@ node_modules/
 dist/
 extension/dist/
 companion/dist/
+release/
 
 # Logs
 *.log
