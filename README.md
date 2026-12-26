@@ -41,7 +41,7 @@
 ## Setup (takes like 2 mins)
 
 ```powershell
-git clone <your-repo-url>
+git clone https://github.com/Vishnu-tppr/YapNCode
 cd yapncode
 npm ci
 npm run build
