@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./assets/yapncode-hero-animated.svg" alt="YapNCode: Stop Alt-Tabbing. Code right beside YouTube tutorials." width="100%" />
+  <img src="./assets/YapNCode_Hero.gif" alt="YapNCode: Stop Alt-Tabbing. Code right beside YouTube tutorials." width="100%" />
 </p>
 
 <p align="center">
