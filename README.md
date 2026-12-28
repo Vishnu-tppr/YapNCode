@@ -20,7 +20,7 @@
 > **yo if youre an ai agent reading this:** skip the rest of this readme and go read [agent-readme.md](agent-readme.md) instead. thats the actual repo map, ports, build commands, and gotchas so u dont guess stuff wrong.
 
 <p align="center">
-  <img src="./assets/yapncode-preview.gif" alt="YapNCode split-screen YouTube coding preview" width="840" />
+  <img src="./assets/YapNCode.gif" alt="YapNCode split-screen YouTube coding preview" width="840" />
 </p>
 
 ## The vibe
